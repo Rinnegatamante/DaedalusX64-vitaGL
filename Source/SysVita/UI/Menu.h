@@ -60,7 +60,7 @@ enum {
 };
 
 // Translation strings
-#define LANG_STRINGS_NUM 183
+#define LANG_STRINGS_NUM 184
 
 #define FOREACH_STR(FUNC) \
 	FUNC(STR_DOWNLOADER_COMPAT_LIST) \
@@ -245,7 +245,8 @@ enum {
 	FUNC(STR_ROM_SELECTOR_GAMES) \
 	FUNC(STR_ROM_SELECTOR_HINTS) \
 	FUNC(STR_ROM_SELECTOR_EMPTY) \
-	FUNC(STR_ROM_DETAILS_CLOSE)
+	FUNC(STR_ROM_DETAILS_CLOSE) \
+	FUNC(STR_SHOW_FPS)
 
 #define GET_VALUE(x) x,
 #define GET_STRING(x) #x,
@@ -364,6 +365,7 @@ extern PostProcessingEffect *effects_list;
 
 // Config Variables
 extern bool gHideMenubar;
+extern bool gShowFps;
 extern int  gLanguageIndex;
 extern int  gUseVSync;
 extern int  gCpuMode;

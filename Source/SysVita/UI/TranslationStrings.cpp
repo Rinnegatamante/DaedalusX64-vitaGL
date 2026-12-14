@@ -189,4 +189,5 @@ char lang_strings[LANG_STRINGS_NUM][LANG_STR_SIZE] = {
 	"START Menu   < > Browse   L/R Filter   SQUARE Search   R-STICK Rotate   X Launch   TRIANGLE Details", // STR_ROM_SELECTOR_HINTS
 	"No ROMs match the current search or filter.", // STR_ROM_SELECTOR_EMPTY
 	"TRIANGLE  Close", // STR_ROM_DETAILS_CLOSE
+	"Show FPS Counter", // STR_SHOW_FPS
 };
