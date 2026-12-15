@@ -97,6 +97,18 @@ void DrawInGameMenu() {
 	DrawInGameMenuBar();
 	DrawPendingAlert();
 	if (gFastForward) DrawFastForwardIcon();
+	if (gShowFps && !show_menubar) { // small fps counter, top left (the menu bar shows its own)
+		ImGuiStyle& style = ImGui::GetStyle();
+		const float bs = style.WindowBorderSize;
+		style.WindowBorderSize = 0.0f;
+		ImGui::SetNextWindowPos(ImVec2(2, 0), ImGuiSetCond_Always);
+		ImGui::SetNextWindowBgAlpha(0.35f);
+		ImGui::Begin("Fps Window", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoNav | ImGuiWindowFlags_AlwaysAutoResize);
+		ImGui::SetWindowFontScale(0.75f);
+		ImGui::Text("%.0f", ImGui::GetIO().Framerate);
+		ImGui::End();
+		style.WindowBorderSize = bs;
+	}
 	
 	ImGui::Render();
 	ImGui_ImplVitaGL_RenderDrawData(ImGui::GetDrawData());

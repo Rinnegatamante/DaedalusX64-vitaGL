@@ -122,6 +122,7 @@ target_link_libraries(${PROJECT_NAME}.elf
 	SceShaccCgExt
 	mathneon
 	curl
+	zstd
 	ssl
 	crypto
 	speexdsp

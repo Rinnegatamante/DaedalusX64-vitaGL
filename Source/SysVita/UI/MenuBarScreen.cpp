@@ -81,6 +81,7 @@ bool gFrontendMenuFocusRequest = false;
 bool gFrontendMenuActive = false;
 bool gFrontendMenuCloseRequest = false;
 bool gHideMenubar = true;
+bool gShowFps = false;
 bool run_emu = true;
 bool restart_rom = false;
 
@@ -356,6 +357,7 @@ void saveConfig(const char *game)
 		fprintf(config, "%s=%d\n", "gSortOrder", gSortOrder);
 		fprintf(config, "%s=%d\n", "gUiTheme", gUiTheme);
 		fprintf(config, "%s=%d\n", "gHideMenubar", gHideMenubar);
+		fprintf(config, "%s=%d\n", "gShowFps", gShowFps);
 		fprintf(config, "%s=%d\n", "gSkipCompatListUpdate", (int)gSkipCompatListUpdate);
 		fprintf(config, "%s=%d\n", "gAutoUpdate", (int)gAutoUpdate);
 		fprintf(config, "%s=%d\n", "gLanguageIndex", gLanguageIndex);
@@ -589,6 +591,9 @@ void DrawExtraMenu() {
 		}
 		if (ImGui::MenuItem(lang_strings[STR_MENU_MENUBAR], nullptr, gHideMenubar)) {
 			gHideMenubar = !gHideMenubar;
+		}
+		if (ImGui::MenuItem(lang_strings[STR_SHOW_FPS], nullptr, gShowFps)) {
+			gShowFps = !gShowFps;
 		}
 		if (ImGui::MenuItem(lang_strings[STR_BIG_TEXT], nullptr, gBigText, gLanguageIndex != SCE_SYSTEM_PARAM_LANG_CHINESE_S)) {
 			gBigText = !gBigText;
